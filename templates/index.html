@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawHaven | Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffafd;
+    color: #44445b;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* PASTEL PINK SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #f7c9dd;
+    padding: 30px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+    margin: 8px 12px 5px;
+}
+
+.subtitle {
+    font-size: 12px;
+    margin: 0 12px 35px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    margin: 8px 0;
+    text-decoration: none;
+    color: #44445b;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: white;
+}
+
+/* MAIN AREA */
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+/* PASTEL BLUE WELCOME */
+.welcome {
+    background: #cce7ff;
+    padding: 35px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0 35px;
+}
+
+.stat {
+    padding: 23px;
+    border-radius: 17px;
+}
+
+.stat:nth-child(1) {
+    background: #fbd9e8;
+}
+
+.stat:nth-child(2) {
+    background: #d6ebff;
+}
+
+.stat:nth-child(3) {
+    background: #fff0bb;
+}
+
+.stat:nth-child(4) {
+    background: #ebdfff;
+}
+
+.stat h3 {
+    font-size: 14px;
+}
+
+.stat h2 {
+    font-size: 28px;
+    margin-bottom: 0;
+}
+
+/* MANAGEMENT CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    display: block;
+    padding: 26px;
+    border-radius: 18px;
+    color: #44445b;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.card:nth-child(3n+1) {
+    background: #fce2ed;
+}
+
+.card:nth-child(3n+2) {
+    background: #dceeff;
+}
+
+.card:nth-child(3n) {
+    background: #fff2c8;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #00000012;
+}
+
+.card p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card span {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+@media (max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        display: block;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .main {
+        padding: 20px;
+    }
+    .stats, .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">🐾 PawHaven</div>
+        <p class="subtitle">Shelter & Care Management</p>
+
+        <a href="{{ url_for('home') }}" class="active">
+            🏠 Dashboard
+        </a>
+        <a href="{{ url_for('animals') }}">
+            🐾 Animals
+        </a>
+        <a href="{{ url_for('adoptions') }}">
+            💗 Adoptions
+        </a>
+        <a href="{{ url_for('medical_records') }}">
+            🩺 Medical Records
+        </a>
+        <a href="{{ url_for('care_records') }}">
+            🌼 Care Records
+        </a>
+        <a href="{{ url_for('donations') }}">
+            💰 Donations
+        </a>
+
+<form method="POST" action="{{ url_for('logout') }}">
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button type="submit"
+            style="background:#FFF0BB;
+                   border:none;
+                   border-radius:10px;
+                   padding:12px 20px;
+                   margin-top:20px;
+                   cursor:pointer;">
+        Log Out
+    </button>
+</form>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="welcome">
+            <h1>Welcome to PawHaven 🐾</h1>
+            <p>
+                A better home starts with better care.
+                Manage animals, adoptions, health records
+                and donations in one place.
+            </p>
+        </div>
+
+        <h2>Shelter Overview</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <h3>🐾 Total Animals</h3>
+                <h2>{{ total_animals }}</h2>
+            </div>
+
+            <div class="stat">
+                <h3>💗 Adoption Applications</h3>
+                <h2>{{ total_adoptions }}</h2>
+            </div>
+
+            <div class="stat">
+                <h3>🩺 Medical Records</h3>
+                <h2>{{ total_medical }}</h2>
+            </div>
+
+            <div class="stat">
+                <h3>💰 Total Donations</h3>
+                <h2>{{ "%.2f"|format(total_donations) }} TL</h2>
+            </div>
+        </div>
+
+        <h2>Management Sections</h2>
+
+        <div class="cards">
+
+            <a href="{{ url_for('animals') }}" class="card">
+                <h3>🐾 Animal Management</h3>
+                <p>Add, view and update animal information.</p>
+                <span>Open Section →</span>
+            </a>
+
+            <a href="{{ url_for('adoptions') }}" class="card">
+                <h3>💗 Adoption Applications</h3>
+                <p>Review and manage adoption requests.</p>
+                <span>Open Section →</span>
+            </a>
+
+            <a href="{{ url_for('medical_records') }}" class="card">
+                <h3>🩺 Medical Records</h3>
+                <p>Manage health and treatment records.</p>
+                <span>Open Section →</span>
+            </a>
+
+            <a href="{{ url_for('donations') }}" class="card">
+                <h3>💰 Donation Management</h3>
+                <p>Track and manage shelter donations.</p>
+                <span>Open Section →</span>
+            </a>
+
+            <a href="{{ url_for('care_records') }}" class="card">
+                <h3>🌼 Daily Care Records</h3>
+                <p>Manage daily animal care activities.</p>
+                <span>Open Section →</span>
+            </a>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

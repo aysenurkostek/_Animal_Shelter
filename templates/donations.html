@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donation Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #263238;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .total-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .total-card h2 {
+            color: #246d73;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #dcefeb;
+        }
+
+        a {
+            color: #246d73;
+        }
+   
+.add-btn {
+    display: inline-block;
+    background: #246d73;
+    color: white;
+    padding: 12px 20px;
+    margin: 10px 0 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #185459;
+}
+
+   </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Donation Management</h1>
+    <p>Animal Care and Shelter Management System</p>
+</header>
+
+<main>
+    <a href="/">Back to Dashboard</a>
+
+    <div class="total-card">
+        <h2>Total Donations</h2>
+        <h1>{{ "%.2f"|format(total) }} TL</h1>
+    </div>
+
+    <h2>Donation Records</h2>
+
+<a href="{{ url_for('add_donation') }}" class="add-btn">
+    + Add New Donation
+</a>
+
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Donor Name</th>
+            <th>Amount (TL)</th>
+            <th>Date</th>
+            <th>Payment Method</th>
+            <th>Shelter</th>
+        </tr>
+
+        {% for donation in donations %}
+        <tr>
+            <td>{{ donation.donation_id }}</td>
+            <td>{{ donation.donor_name }}</td>
+            <td>{{ donation.amount }}</td>
+            <td>{{ donation.donation_date }}</td>
+            <td>{{ donation.payment_method }}</td>
+            <td>{{ donation.shelter_name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</main>
+
+</body>
+</html>

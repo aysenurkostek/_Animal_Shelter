@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Care Record</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #246d73;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #246d73;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Add Care Record</h1>
+</header>
+
+<main>
+    <a href="/care">Back to Care Records</a>
+
+    <h2>Care Information</h2>
+
+    <form method="POST">
+        <label>Animal</label>
+        <select name="animal_id" required>
+            {% for animal in animals %}
+            <option value="{{ animal.animal_id }}">
+                {{ animal.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Staff Member</label>
+        <select name="staff_id" required>
+            {% for member in staff %}
+            <option value="{{ member.staff_id }}">
+                {{ member.full_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Care Date</label>
+        <input type="date" name="care_date" required>
+
+        <label>Care Type</label>
+        <select name="care_type" required>
+            <option value="Feeding">Feeding</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Grooming">Grooming</option>
+            <option value="Exercise">Exercise</option>
+            <option value="General Care">General Care</option>
+        </select>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="4"></textarea>
+
+        <button type="submit">Save Care Record</button>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PawHaven | Adoption Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg, #F7C9DD, #DCEEFF, #FFF0BB
+            );
+            margin: 0;
+            padding: 30px 15px;
+            color: #44445B;
+        }
+
+        main {
+            max-width: 550px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            color: #98618A;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #E8DDE4;
+            border-radius: 9px;
+            font-family: inherit;
+        }
+
+        button {
+            background: #F5BDD5;
+            color: #44445B;
+            padding: 14px 20px;
+            margin-top: 25px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            color: #98618A;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <a href="{{ url_for('adopter_animals') }}">
+        Back to Animals
+    </a>
+
+    <h1>🐾 Adoption Application</h1>
+
+    <p>
+        You are applying to adopt
+        <strong>{{ animal.name }}</strong>.
+    </p>
+
+    <form method="POST">
+        <input type="hidden"
+               name="adoption_token"
+               value="{{ adoption_token }}">
+
+        {% if csrf_token is defined %}
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+        {% endif %}
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               maxlength="30" required>
+
+        <label>Address</label>
+        <textarea name="address" rows="3" required></textarea>
+
+        <label>Home Type</label>
+        <select name="home_type" required>
+            <option value="Apartment">Apartment</option>
+            <option value="House">House</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Previous Pet Experience</label>
+        <select name="experience" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+
+        <button type="submit">
+            Submit Application
+        </button>
+    </form>
+</main>
+</body>
+</html>

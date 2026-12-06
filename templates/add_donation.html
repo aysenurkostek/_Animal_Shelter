@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Donation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #246d73;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #246d73;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+
+<body>
+<header>
+    <h1>Add New Donation</h1>
+</header>
+
+<main>
+    <a href="/donations">Back to Donations</a>
+
+    <h2>Donation Information</h2>
+
+    <form method="POST">
+        <label>Donor Name</label>
+        <input type="text" name="donor_name" required>
+
+        <label>Amount (TL)</label>
+        <input type="number" name="amount"
+               min="0.01" step="0.01" required>
+
+        <label>Donation Date</label>
+        <input type="date" name="donation_date" required>
+
+        <label>Payment Method</label>
+        <select name="payment_method" required>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <label>Shelter</label>
+        <select name="shelter_id" required>
+            {% for shelter in shelters %}
+            <option value="{{ shelter.shelter_id }}">
+                {{ shelter.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Save Donation</button>
+    </form>
+</main>
+</body>
+</html>

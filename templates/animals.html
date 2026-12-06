@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #263238;
+        }
+
+        header {
+            background: #246d73;
+            padding: 25px;
+            color: white;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #dcefeb;
+        }
+
+        a {
+            color: #246d73;
+        }
+   
+.add-btn {
+    display: inline-block;
+    background: #246d73;
+    color: white;
+    padding: 12px 20px;
+    margin: 10px 0 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #185459;
+}
+
+    </style>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+
+</head>
+
+
+<body>
+
+<header>
+    <h1>Animal Management</h1>
+    <p>Animal Care and Shelter Management System</p>
+</header>
+
+<main>
+    <a href="/">Back to Dashboard</a>
+
+    <h2>Animal Records</h2>
+
+<a href="{{ url_for('add_animal') }}" class="add-btn">
+    + Add New Animal
+</a>
+
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Species</th>
+            <th>Breed</th>
+            <th>Health</th>
+            <th>Adoption</th>
+            <th>Shelter</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for animal in animals %}
+        <tr>
+            <td>{{ animal.animal_id }}</td>
+            <td>{{ animal.name }}</td>
+            <td>{{ animal.species }}</td>
+            <td>{{ animal.breed }}</td>
+            <td>{{ animal.health_status }}</td>
+            <td>{{ animal.adoption_status }}</td>
+            <td>{{ animal.shelter_name }}</td>
+
+<td>
+    <a href="{{ url_for('edit_animal', animal_id=animal.animal_id) }}">
+        Edit
+    </a>
+</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+
+</main>
+</body>
+</html>

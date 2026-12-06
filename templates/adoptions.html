@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adoption Applications</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #263238;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #dcefeb;
+        }
+
+        .pending {
+            color: #b7791f;
+            font-weight: bold;
+        }
+
+        .approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        a {
+            color: #246d73;
+        }
+   
+.approve-btn {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reject-btn {
+    background: #c62828;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Adoption Applications</h1>
+    <p>Animal Care and Shelter Management System</p>
+</header>
+
+<main>
+    <a href="/">Back to Dashboard</a>
+
+    <h2>Application Records</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Animal</th>
+            <th>Adopter</th>
+            <th>Application Date</th>
+            <th>Status</th>
+            <th>Decision Date</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for application in applications %}
+        <tr>
+            <td>{{ application.application_id }}</td>
+            <td>{{ application.animal_name }}</td>
+            <td>{{ application.adopter_name }}</td>
+            <td>{{ application.application_date }}</td>
+
+            <td class="{{ application.status | lower }}">
+                {{ application.status }}
+            </td>
+
+            <td>
+                {{ application.decision_date or "-" }}
+            </td>
+
+<td>
+    {% if application.status == "Pending" %}
+
+    <form method="POST"
+          action="{{ url_for('adoption_decision',
+          application_id=application.application_id) }}">
+
+        <button type="submit"
+                name="decision"
+                value="Approved"
+                class="approve-btn">
+            Approve
+        </button>
+
+        <button type="submit"
+                name="decision"
+                value="Rejected"
+                class="reject-btn">
+            Reject
+        </button>
+
+    </form>
+
+    {% else %}
+        Completed
+    {% endif %}
+</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</main>
+
+</body>
+</html>

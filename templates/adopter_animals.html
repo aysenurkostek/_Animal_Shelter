@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>PawHaven | Find Animals</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FFFAFD;
+            color: #44445B;
+        }
+
+        header {
+            background: #F7C9DD;
+            padding: 25px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: #DCEEFF;
+            padding: 28px;
+            border-radius: 18px;
+            margin: 25px 0;
+        }
+
+        .animals {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(240px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .animal-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #F0DCE7;
+        }
+
+        .animal-card:nth-child(3n+2) {
+            background: #FFF5D5;
+        }
+
+        .animal-card:nth-child(3n+3) {
+            background: #EAF4FF;
+        }
+
+        .animal-card h3 {
+            font-size: 22px;
+            margin-top: 0;
+        }
+
+        .animal-card p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            background: #F7C9DD;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        a {
+            color: #98618A;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 PawHaven</h1>
+    <p>Find Your New Companion</p>
+</header>
+
+<main>
+    <a href="{{ url_for('adopter_home') }}">
+        ← Back to My Dashboard
+    </a>
+
+    <div class="welcome">
+        <h2>Meet Our Animals 💗</h2>
+        <p>
+            These animals are waiting
+            for a loving home.
+        </p>
+    </div>
+
+    
+{% if request.args.get("applied") == "1" %}
+<p style="background:#DCEEFF;
+          padding:15px;
+          border-radius:10px;">
+    Your application has been submitted successfully!
+</p>
+{% endif %}
+
+    <div class="animals">
+        {% for animal in animals %}
+
+        <div class="animal-card">
+            <h3>🐾 {{ animal.name }}</h3>
+
+            <p>
+                <strong>Species:</strong>
+                {{ animal.species }}
+            </p>
+
+            <p>
+                <strong>Breed:</strong>
+                {{ animal.breed }}
+            </p>
+
+            <p>
+                <strong>Shelter:</strong>
+                {{ animal.shelter_name }}
+            </p>
+
+            <span class="status">
+                Available for Adoption
+            </span>
+
+<p>
+    <a href="{{ url_for('apply_adoption',
+                animal_id=animal.animal_id) }}"
+       style="display:inline-block;
+              background:#F5BDD5;
+              padding:12px 18px;
+              border-radius:10px;
+              text-decoration:none;
+              color:#44445B;
+              font-weight:bold;">
+        Apply for Adoption
+    </a>
+</p>
+
+        </div>
+
+        {% else %}
+        <p>No animals are currently available.</p>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

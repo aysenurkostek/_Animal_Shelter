@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Medical Record</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #246d73;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #246d73;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Add Medical Record</h1>
+</header>
+
+<main>
+    <a href="/medical">Back to Medical Records</a>
+
+    <h2>Medical Information</h2>
+
+    <form method="POST">
+
+        <label>Animal</label>
+        <select name="animal_id" required>
+            {% for animal in animals %}
+            <option value="{{ animal.animal_id }}">
+                {{ animal.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Staff Member</label>
+        <select name="staff_id" required>
+            {% for member in staff %}
+            <option value="{{ member.staff_id }}">
+                {{ member.full_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Record Date</label>
+        <input type="date" name="record_date" required>
+
+        <label>Diagnosis</label>
+        <input type="text" name="diagnosis" required>
+
+        <label>Treatment</label>
+        <input type="text" name="treatment" required>
+
+        <label>Vaccination Status</label>
+        <input type="text" name="vaccination_status" required>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="4"></textarea>
+
+        <button type="submit">Save Medical Record</button>
+
+    </form>
+</main>
+
+</body>
+</html>

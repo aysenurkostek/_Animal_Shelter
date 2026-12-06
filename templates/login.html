@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PawHaven | Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #F7C9DD,
+                #DCEEFF,
+                #FFF0BB
+            );
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 340px;
+            box-shadow: 0 8px 30px #00000015;
+        }
+
+        h1, p {
+            text-align: center;
+            color: #44445B;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            color: #44445B;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background: #F5BDD5;
+            border: none;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-box">
+        <h1>🐾 PawHaven</h1>
+        <p>Shelter & Care Management</p>
+
+        
+{% if error %}
+<p style="color: #B54D76;">
+    {{ error }}
+</p>
+{% endif %}
+
+        <form method="POST">
+
+{% if csrf_token is defined %}
+<input type="hidden"
+       name="csrf_token"
+       value="{{ csrf_token() }}">
+{% endif %}
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            
+<button type="submit">
+    Sign In
+</button>
+
+        </form>
+
+<p style="text-align: center; margin-top: 20px;">
+    Don't have an account?
+    <a href="{{ url_for('register') }}">
+        Sign Up
+    </a>
+</p>
+
+    </div>
+</body>
+</html>

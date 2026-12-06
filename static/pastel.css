@@ -1,0 +1,133 @@
+
+/* PAWHAVEN PASTEL DESIGN */
+
+body {
+    background: #FFFAFD;
+    color: #44445B;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #F7C9DD;
+    color: #44445B;
+    padding: 30px;
+    border-bottom: 3px solid #EAB7CF;
+}
+
+header h1 {
+    color: #44445B;
+}
+
+header p {
+    color: #6F647C;
+}
+
+main {
+    max-width: 1200px;
+}
+
+/* LINKS */
+
+a {
+    color: #567EA6;
+}
+
+a:hover {
+    color: #A65D85;
+}
+
+/* TABLES */
+
+table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #CCE7FF;
+    color: #44445B;
+}
+
+td {
+    border-bottom: 1px solid #F1E6EC;
+}
+
+tr:nth-child(even) {
+    background: #FFF6FA;
+}
+
+/* FORMS */
+
+main:has(form) {
+    border-radius: 18px;
+}
+
+input, select, textarea {
+    border: 1px solid #E8CCD9;
+    border-radius: 8px;
+    background: white;
+    color: #44445B;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #BDDDF8;
+}
+
+/* BUTTONS */
+
+button,
+.add-btn {
+    background: #F3BFD6;
+    color: #44445B;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.add-btn:hover {
+    background: #EAAFCB;
+    color: #44445B;
+}
+
+/* ADOPTION DECISIONS */
+
+.approve-btn {
+    background: #CCE7FF;
+    color: #345477;
+}
+
+.reject-btn {
+    background: #F7C9DD;
+    color: #873E5C;
+}
+
+.approve-btn:hover {
+    background: #B5DAF9;
+}
+
+.reject-btn:hover {
+    background: #EFB1CB;
+}
+
+/* DONATIONS */
+
+.total-card {
+    background: #FFF0BB;
+    border-radius: 18px;
+}
+
+.total-card h2 {
+    color: #735D36;
+}
+
+/* PAGE HEADINGS */
+
+main h2 {
+    color: #55506A;
+}

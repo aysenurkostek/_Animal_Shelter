@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>PawHaven | Adoption Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FFFAFD;
+            color: #44445B;
+        }
+
+        header {
+            background: #F7C9DD;
+            padding: 25px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: #DCEEFF;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .welcome p {
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(250px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        .card {
+            background: #FBE1ED;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .card:nth-child(2) {
+            background: #FFF0BB;
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 15px;
+            background: white;
+            border-radius: 20px;
+            padding: 9px 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<header>
+    <h1>🐾 PawHaven</h1>
+    <p>Adoption Portal</p>
+
+    <form method="POST"
+          action="{{ url_for('logout') }}">
+
+        {% if csrf_token is defined %}
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+        {% endif %}
+
+        <button type="submit"
+                style="background:#FFF0BB;
+                       border:none;
+                       border-radius:10px;
+                       padding:12px 20px;
+                       font-weight:bold;
+                       cursor:pointer;">
+            Log Out
+        </button>
+    </form>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h2>Welcome to PawHaven! 💗</h2>
+
+        <p>
+            Find your new companion and start
+            your adoption journey with us.
+        </p>
+
+        <p>
+            Explore animals looking for a loving home.
+        </p>
+    </div>
+
+    <h2>My Adoption Portal</h2>
+
+    <div class="cards">
+
+<a href="{{ url_for('my_profile') }}"
+   class="card"
+   style="display:block;
+          text-decoration:none;
+          color:inherit;">
+
+    <h3>👤 My Profile</h3>
+
+    <p>
+        View your account information
+        and membership details.
+    </p>
+
+    <span class="status">
+        View Profile →
+    </span>
+</a>
+
+
+
+<a href="{{ url_for('adopter_animals') }}"
+   class="card"
+   style="display:block;
+          text-decoration:none;
+          color:inherit;
+          cursor:pointer;">
+
+    <h3>🐾 Find Animals</h3>
+
+    <p>
+        Explore animals available
+        for adoption and find
+        your new companion.
+    </p>
+
+    <span class="status">
+        Browse Animals →
+    </span>
+</a>
+
+
+<a href="{{ url_for('my_applications') }}"
+   class="card"
+   style="display:block;
+          text-decoration:none;
+          color:inherit;
+          cursor:pointer;">
+
+    <h3>💗 My Applications</h3>
+
+    <p>
+        View your adoption applications
+        and follow their current status.
+    </p>
+
+    <span class="status">
+        View Applications →
+    </span>
+</a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

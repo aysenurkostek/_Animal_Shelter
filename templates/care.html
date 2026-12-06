@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal Care Records</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #263238;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #dcefeb;
+        }
+
+        a {
+            color: #246d73;
+        }
+    
+.add-btn {
+    display: inline-block;
+    background: #246d73;
+    color: white;
+    padding: 12px 20px;
+    margin: 10px 0 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #185459;
+}
+
+    
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Animal Care Records</h1>
+    <p>Daily Care Management</p>
+</header>
+
+<main>
+    <a href="/">Back to Dashboard</a>
+
+    <h2>Care History</h2>
+
+<a href="{{ url_for('add_care_record') }}" class="add-btn">
+    + Add Care Record
+</a>
+
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Animal</th>
+            <th>Staff</th>
+            <th>Care Date</th>
+            <th>Care Type</th>
+            <th>Notes</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.care_record_id }}</td>
+            <td>{{ record.animal_name }}</td>
+            <td>{{ record.staff_name }}</td>
+            <td>{{ record.care_date }}</td>
+            <td>{{ record.care_type }}</td>
+            <td>{{ record.notes or "-" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</main>
+
+</body>
+</html>

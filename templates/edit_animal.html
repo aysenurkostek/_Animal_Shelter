@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Animal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #246d73;
+            color: white;
+            padding: 25px;
+        }
+
+        main {
+            max-width: 550px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #246d73;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pastel.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Edit Animal</h1>
+</header>
+
+<main>
+    <a href="/animals">Back to Animal Records</a>
+
+    <h2>Update Animal Information</h2>
+
+    <form method="POST">
+        <label>Animal Name</label>
+        <input type="text"
+               name="name"
+               value="{{ animal.name }}"
+               required>
+
+        <label>Species</label>
+        <input type="text"
+               value="{{ animal.species }}"
+               disabled>
+
+        <label>Breed</label>
+        <input type="text"
+               name="breed"
+               value="{{ animal.breed }}"
+               required>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>PawHaven | My Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FFFAFD;
+            color: #44445B;
+        }
+
+        header {
+            background: #F7C9DD;
+            padding: 25px 40px;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #F1DDE8;
+        }
+
+        .avatar {
+            background: #DCEEFF;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .field {
+            background: #FFF6FA;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .field:nth-of-type(even) {
+            background: #F0F7FF;
+        }
+
+        label {
+            color: #8A8091;
+            font-size: 12px;
+        }
+
+        p {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: #98618A;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>🐾 PawHaven</h1>
+    <p>My Profile</p>
+</header>
+
+<main>
+    <a href="{{ url_for('adopter_home') }}">
+        ← Back to Dashboard
+    </a>
+
+    <h2>My Account 💗</h2>
+
+    <div class="profile-card">
+
+        <div class="avatar">👤</div>
+
+        <h2>{{ user.full_name }}</h2>
+        <p>Adopter Account</p>
+
+        <div class="field">
+            <label>Username</label>
+            <p>{{ user.username }}</p>
+        </div>
+
+        <div class="field">
+            <label>Full Name</label>
+            <p>{{ user.full_name }}</p>
+        </div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <p>{{ user.email }}</p>
+        </div>
+
+        <div class="field">
+            <label>Member Since</label>
+            <p>{{ user.created_at }}</p>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

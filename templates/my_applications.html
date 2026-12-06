@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>PawHaven | My Applications</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #FFFAFD;
+            color: #44445B;
+        }
+
+        header {
+            background: #F7C9DD;
+            padding: 25px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: #DCEEFF;
+            padding: 28px;
+            border-radius: 18px;
+            margin: 25px 0;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #F0E1E9;
+        }
+
+        th {
+            background: #FFF0BB;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .pending {
+            background: #FFF0BB;
+            color: #795B23;
+        }
+
+        .approved {
+            background: #DCEEFF;
+            color: #386C94;
+        }
+
+        .rejected {
+            background: #F7C9DD;
+            color: #934E72;
+        }
+
+        a {
+            color: #98618A;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 PawHaven</h1>
+    <p>My Adoption Applications</p>
+</header>
+
+<main>
+
+    <a href="{{ url_for('adopter_home') }}">
+        ← Back to Dashboard
+    </a>
+
+    <div class="welcome">
+        <h2>My Applications 💗</h2>
+        <p>
+            Track your adoption requests
+            and check their current status.
+        </p>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Application ID</th>
+                <th>Animal</th>
+                <th>Species</th>
+                <th>Application Date</th>
+                <th>Status</th>
+                <th>Decision Date</th>
+            </tr>
+
+            {% for application in applications %}
+            <tr>
+                <td>{{ application.application_id }}</td>
+                <td>{{ application.animal_name }}</td>
+                <td>{{ application.species }}</td>
+                <td>{{ application.application_date }}</td>
+
+                <td>
+                    <span class="status {{ application.status | lower }}">
+                        {{ application.status }}
+                    </span>
+                </td>
+
+                <td>{{ application.decision_date or "-" }}</td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6">
+                    You have not submitted any applications yet.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</main>
+
+</body>
+</html>
